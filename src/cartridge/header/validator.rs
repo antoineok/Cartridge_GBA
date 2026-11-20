@@ -27,25 +27,8 @@ impl CartridgeHeader {
 	}
 
 	pub fn validate_entry_point(&self) -> bool {
-		let arm_pc = 8;
-		let instruction_len = 4;
-
-		let instruction_mask = 0xFF00_0000;
-		let negative_mask = 0x0080_0000;
-		let immediate_mask = 0x00FF_FFFF;
-
-		let jmp_immediate = 0xEA00_0000;
 		let minimum_entry_point = 0x0000_00C0;
-
-		let immediate = self.entry_point & immediate_mask;
-		let displacement = immediate * instruction_len;
-		let destination = displacement + arm_pc;
-
-		let negative_check = self.entry_point & negative_mask;
-
-		(self.entry_point & instruction_mask) == jmp_immediate &&
-			destination >= minimum_entry_point &&
-			negative_check == 0
+		self.entry_point_address().is_some_and(|address| address >= minimum_entry_point)
 	}
 
 	pub fn validate_nintendo_logo(&self) -> bool {

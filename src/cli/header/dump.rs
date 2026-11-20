@@ -51,8 +51,11 @@ fn dump(path: &Path) -> ExitCode {
 	println!("{}:", path.display());
 	println!("├── entry:");
 	println!("│   ├── valid: {}", v.entry_point);
-	println!("│   ├── raw: {:#010X}", h.entry_point);
-	println!("│   └── target: {:#X}", h.get_entry_point_address());
+	println!("│   ├── raw: {:#010X}", h.entry_point_instruction());
+	match h.entry_point_address() {
+		Some(address) => println!("│   └── address: {address:#X}"),
+		None => println!("│   └── address: unknown"),
+	}
 	println!("├── nintendo logo:");
 	println!("│   ├── debug: {}", is_debug);
 	println!("│   ├── cartridge key: {:#04b}", cartridge_key_msb);

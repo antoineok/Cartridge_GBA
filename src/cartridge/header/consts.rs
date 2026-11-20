@@ -17,7 +17,7 @@ pub const NINTENDO_LOGO: [u8; 156] = [
 	0xD6, 0x25, 0xE4, 0x8B, 0x38, 0x0A, 0xAC, 0x72, 0x21, 0xD4, 0xF8, 0x07,
 ];
 
-pub const DEFAULT_ENTRY_POINT: u32 = 0xEA00_002E;
+pub const DEFAULT_ENTRY_POINT: u32 = 0x0000_00C0;
 pub const DEFAULT_GAME_CODE: [u8; 4] = *b"ABCE";
 pub const DEFAULT_MAKER_CODE: [u8; 2] = *b"00";
 pub const DEFAULT_DEVICE_TYPE: u8 = 0x00;
