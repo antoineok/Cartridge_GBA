@@ -1,4 +1,4 @@
-pub const HEADER_SIZE: usize = 0xC0;
+pub const HEADER_SIZE: u64 = 0xC0;
 pub const FIXED_VALUE: u8 = 0x96;
 pub const MAIN_UNIT_CODE: u8 = 0x00;
 pub const RESERVED_1: [u8; 7] = [0; 7];
