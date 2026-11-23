@@ -6,7 +6,7 @@ mod cartridge;
 mod cli;
 mod io;
 
-fn main() -> ExitCode{
-	let args: Vec<OsString> = args_os().skip(1).collect();
-	cli::run(args)
+fn main() -> ExitCode {
+    let args: Vec<OsString> = args_os().skip(1).collect();
+    cli::run(args)
 }
