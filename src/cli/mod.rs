@@ -1,4 +1,5 @@
 mod build;
+mod emu;
 mod header;
 mod helpers;
 
@@ -11,6 +12,7 @@ Usage: cartridge <command>
 Commands:
   hdr    Header tools
   build  Build the rom
+  emu    Run a rom in an emulator
 
 Options:
   --help  Show this help";
@@ -24,6 +26,7 @@ pub fn run(args: impl IntoIterator<Item = OsString>) -> ExitCode {
             Some("--help") | Some("-h") => help(HELP),
             Some("hdr") => header::run(args),
             Some("build") => build::run(args),
+            Some("emu") => emu::run(args),
             Some(other) => fail(HELP, &format!("unknown command: {other}")),
             None => fail(HELP, "argument must be valid UTF-8"),
         }
