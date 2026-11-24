@@ -1,5 +1,6 @@
 mod build;
 mod header;
+mod helpers;
 
 use std::ffi::OsString;
 use std::process::ExitCode;

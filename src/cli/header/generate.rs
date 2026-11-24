@@ -11,6 +11,7 @@ use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 use std::time::{SystemTime, UNIX_EPOCH};
 use std::{fs, io};
+use crate::cli::helpers::value;
 
 const GEN_HELP: &str = "\
 Usage: cartridge hdr gen [OPTIONS]
@@ -73,10 +74,6 @@ fn parse_gen(args: impl IntoIterator<Item = OsString>) -> Result<Option<GenOpts>
         maker_code,
         version,
     }))
-}
-
-fn value(flag: &str, it: &mut impl Iterator<Item = OsString>) -> Result<OsString, String> {
-    it.next().ok_or_else(|| format!("{flag}: missing value"))
 }
 
 fn text(flag: &str, it: &mut impl Iterator<Item = OsString>) -> Result<String, String> {
