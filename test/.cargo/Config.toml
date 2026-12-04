@@ -1,0 +1,13 @@
+[build]
+target = "armv4t-none-eabi"
+
+[target.armv4t-none-eabi]
+linker = "arm-none-eabi-gcc"
+
+rustflags = [
+    "-C", "panic=abort",
+    "-C", "link-arg=-nostdlib",
+]
+
+[unstable]
+build-std = ["core"]
