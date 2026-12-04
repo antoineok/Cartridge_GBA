@@ -1,21 +1,26 @@
 
 # Day 3 — GBA red-screen bootstrap
 
-ARM_GCC  ?= arm-none-eabi-gcc
+CARGO  	= cargo
 OBJCOPY  ?= arm-none-eabi-objcopy
 SDK      ?= ../target/debug/cartridge
 
-.PHONY: all
+.PHONY: all FORCE
 all: test.gba
 
 # Assemble and link the ARM bootstrap.
-test.elf: bootstrap.S gba.ld
-	$(ARM_GCC) -mcpu=arm7tdmi -marm -mlittle-endian -nostdlib -T gba.ld -o $@ bootstrap.S
+target/armv4t-none-eabi/release/gba-test: FORCE
+	$(CARGO) +nightly -Z build-std=core build --target armv4t-none-eabi --release
 
 # Extract the raw executable.
-test.bin: test.elf
+test.bin: target/armv4t-none-eabi/release/gba-test
 	$(OBJCOPY) -O binary $< $@
 
 # Generate the GBA cartridge.
 test.gba: test.bin
 	$(SDK) hdr gen --binary $< --output $@ --name REDSCREEN
+
+
+
+
+FORCE:
