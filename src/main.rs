@@ -4,6 +4,7 @@ use std::process::ExitCode;
 
 mod cartridge;
 mod cli;
+mod conv;
 mod io;
 
 fn main() -> ExitCode {
