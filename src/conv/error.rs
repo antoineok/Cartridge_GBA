@@ -6,4 +6,5 @@ pub enum FontError {
 	InvalidDimensions,
 	InvalidRange,
 	InvalidFallback,
+	InvalidBitmapSize,
 }
