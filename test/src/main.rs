@@ -2,10 +2,10 @@
 #![no_main]
 
 mod font;
+mod panic;
 mod video;
 
 use core::arch::global_asm;
-use core::panic::PanicInfo;
 
 global_asm!(include_str!("bootstrap.S"));
 
@@ -38,13 +38,6 @@ pub extern "C" fn gba_main(_r15: u32, _r14: u32, _r13: u32) -> ! {
         0x0000,
         video::C_NONE,
     );
-
-    unsafe { gba_halt() }
-}
-
-
-#[panic_handler]
-fn panic(_info: &PanicInfo) -> ! {
 
     unsafe { gba_halt() }
 }
