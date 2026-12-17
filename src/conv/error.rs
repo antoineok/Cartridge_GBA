@@ -8,4 +8,6 @@ pub enum FontError {
 	InvalidFallback,
 	InvalidBitmapSize,
 	InvalidPng,
+	InvalidBdf,
+	MissingGlyph,
 }
