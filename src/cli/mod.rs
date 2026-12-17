@@ -1,4 +1,5 @@
 mod build;
+mod conv;
 mod emu;
 mod header;
 mod helpers;
@@ -11,6 +12,7 @@ Usage: cartridge <command>
 
 Commands:
   hdr    Header tools
+  conv   Convert fonts to GBF
   build  Build the rom
   emu    Run a rom in an emulator
 
@@ -25,6 +27,7 @@ pub fn run(args: impl IntoIterator<Item = OsString>) -> ExitCode {
         Some(arg) => match arg.to_str() {
             Some("--help") | Some("-h") => help(HELP),
             Some("hdr") => header::run(args),
+            Some("conv") => conv::run(args),
             Some("build") => build::run(args),
             Some("emu") => emu::run(args),
             Some(other) => fail(HELP, &format!("unknown command: {other}")),
